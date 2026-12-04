@@ -1,6 +1,10 @@
 # DesignRepo
 
-**A responsive, searchable field guide to modern UI.** Browse live components, copy implementation examples, study visual craft, and find established design systems in one place.
+**A responsive, searchable field guide to modern UI.**
+
+**Live website:** https://designrepo-rbillyjames0221s-projects.vercel.app/ (mobile-friendly, deployed on Vercel).
+
+Browse live components, copy implementation examples, study visual craft, and find established design systems in one place.
 
 [View repository](https://github.com/rbillyjames0221/DesignRepo) · [Read architecture](docs/ARCHITECTURE.md) · [Research notes](docs/RESEARCH.md) · [Roadmap](docs/ROADMAP.md)
 
