@@ -7,8 +7,8 @@
   --surface-soft: #f7f6fb;
   --surface-raised: #ffffff;
   --foreground: #232238;
-  --muted-foreground: #77758b;
-  --subtle-foreground: #9e9bac;
+  --muted-foreground: #69667a;
+  --subtle-foreground: #716d80;
   --border: #eae9ef;
   --hover: #f0eefb;
   --muted: #f3f1f9;
@@ -28,8 +28,8 @@ html[data-theme="dark"] {
   --surface-soft: #222332;
   --surface-raised: #232433;
   --foreground: #f3f0fa;
-  --muted-foreground: #adaabf;
-  --subtle-foreground: #807e96;
+  --muted-foreground: #c6c2d6;
+  --subtle-foreground: #a9a5bd;
   --border: #323341;
   --hover: #323248;
   --muted: #272838;
@@ -75,7 +75,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 html[data-theme="dark"] .sidebar-promo { background: #292640; color: #e8e5ff; border-color: #3c3858; }
 .promo-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; background: #ddd5ff; color: #6a57c6; margin-bottom: 13px; }
 .sidebar-promo strong { font-size: 12px; font-weight: 800; }
-.sidebar-promo p { color: #77718e; font-size: 11px; line-height: 1.6; margin: 7px 0 15px; }
+.sidebar-promo p { color: #625a7d; font-size: 11px; line-height: 1.6; margin: 7px 0 15px; }
 html[data-theme="dark"] .sidebar-promo p { color: #aaa2c5; }
 .sidebar-promo a { color: #6658d3; display: inline-flex; gap: 6px; align-items: center; font-weight: 750; font-size: 11px; }
 html[data-theme="dark"] .sidebar-promo a { color: #b8b1ff; }
@@ -175,7 +175,7 @@ html[data-theme="dark"] .label-mini { background: #3b355e; }
 @keyframes cardIn { from {opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 .component-preview-wrap { min-height: 206px; display: flex; flex-direction: column; padding: 14px; background: #f8f8fb; background-image: radial-gradient(#ccc9da5c .75px,transparent .75px); background-size: 16px 16px; }
 .card-topline { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; z-index: 2; padding: 1px 1px 0 5px; }
-.card-kind { font-size: 9px; color: #8c899e; background: #ffffffd9; padding: 6px 9px; border: 1px solid #eeedf4; border-radius: 7px; font-weight: 750; }
+.card-kind { font-size: 9px; color: #676278; background: #ffffffed; padding: 6px 9px; border: 1px solid #eeedf4; border-radius: 7px; font-weight: 750; }
 .favorite-button { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; border: 1px solid #eeedf3; background: #ffffffed; color: #a5a0b4; cursor: pointer; }
 .favorite-button:hover,.favorite-button.is-saved { color: #eb6d8e; }
 .preview-canvas { min-width: 0; flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px 3px 7px; color: #25233b; }

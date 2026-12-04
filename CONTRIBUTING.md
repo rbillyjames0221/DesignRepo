@@ -4,12 +4,12 @@ Thanks for helping improve the library.
 
 ## Adding a component
 
-1. Open \`src/lib/catalog.ts\` and add an entry with a unique kebab-case slug, title, category, kind, description, tags, original HTML markup and scoped CSS.
-2. Use a \`dr-\` prefix for new CSS classes, and include all styles required by the portable snippet.
+1. Open `src/lib/catalog.ts` and add an entry with a unique kebab-case slug, title, category, kind, description, tags, original HTML markup and scoped CSS.
+2. Use a `dr-` prefix for new CSS classes, and include all styles required by the portable snippet.
 3. Check the entry in light and dark themes, at 320px, 390px, 768px and desktop widths. The preview canvas is intentionally a light surface.
 4. Validate keyboard use, visible focus, labels, color contrast, disabled/loading feedback and reduced-motion behavior where relevant.
-5. Run \`npm run typecheck\` and \`npm run build\`; verify that generated React TSX/JSX, HTML/CSS, Vue and Svelte examples remain valid.
-6. If exposing an installable shadcn item, add an entry to \`registry.json\` and a matching \`public/r/<name>.json\` payload consistent with the official shadcn schema.
+5. Run `npm run typecheck` and `npm run build`; verify that generated React TSX/JSX, HTML/CSS, Vue and Svelte examples remain valid.
+6. If exposing an installable shadcn item, add an entry to `registry.json` and a matching `public/r/<name>.json` payload consistent with the official shadcn schema.
 
 ## Sources and copyright
 

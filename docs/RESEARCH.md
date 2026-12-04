@@ -28,7 +28,7 @@
 3. **Be deliberate about tokens.** Semantic color names such as surface, text, border, brand and muted scale better than raw per-component hex codes. Material UI documents theme-level tokens, default props and variants. [Material UI theming](https://mui.com/material-ui/customization/theming/).
 4. **Use OKLCH thoughtfully.** A modern CSS color syntax makes perceptual palette planning easier. Avoid assuming that a gradient alone guarantees contrast; always test rendered surfaces.
 5. **Progressive enhancement and responsive layout.** Fluid grids, content hierarchy and modern dynamic viewport units make a site useful across desktop, tablet and mobile. Keep minimum content widths achievable at 320px.
-6. **Avoid gratuitous animation.** Animate transformations and opacity rather than layout when possible; honor \`prefers-reduced-motion\`. [Motion reduced motion](https://motion.dev/docs/react-use-reduced-motion).
+6. **Avoid gratuitous animation.** Animate transformations and opacity rather than layout when possible; honor `prefers-reduced-motion`. [Motion reduced motion](https://motion.dev/docs/react-use-reduced-motion).
 7. **Treat repeated actions differently from celebrations.** Routine toolbar interactions should feel almost instantaneous. Important success and onboarding moments can carry slightly richer feedback, provided a reduced-motion path exists.
 8. **Use consistent corners and strokes.** Nested radii should be visually concentric. Match icon weight and optical size. Light alpha borders can show hierarchy without heavy box shadows.
 9. **Test both color schemes.** Dark mode requires its own surface depths, focus treatments, disabled/hover states and adequate text contrast, not simply inverted colors.

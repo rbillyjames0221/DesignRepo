@@ -8,7 +8,7 @@
 - Templates, visual design hacks, UX/animation guidance, foundations.
 - External library directory and API examples across Node.js, Rust, Python, Go, Next.js.
 - JSON catalog endpoint and four shadcn-compatible registry files.
-- TypeScript typecheck and Next production build workflow.
+- TypeScript typecheck, Next production build and Playwright smoke workflow for multiple responsive widths.
 
 ## v0.2 — Hardening (next)
 
@@ -22,7 +22,7 @@
 
 ## v0.3 — Registry and advanced UX
 
-- Extend installable \`/r/*.json\` exports beyond the initial four primitives.
+- Extend installable `/r/*.json` exports beyond the initial four primitives.
 - Component page tabs for examples, accessibility states, API, source, integration and usage.
 - Full theme playground: OKLCH color editor, alpha-border controls, gradients, shadows, typography, radii and token export.
 - True preview interactions for complex patterns (tabs, combobox, menu, dialog, toast, table) built on tested primitives.
