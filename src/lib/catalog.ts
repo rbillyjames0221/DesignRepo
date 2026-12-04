@@ -80,7 +80,17 @@ function item(
   id: string, title: string, category: string, kind: ItemKind, description: string,
   tags: string[], markup: string, css: string, opts: { featured?: boolean; updated?: boolean } = {}
 ): CatalogItem {
-  return { id, title, category, kind, description, tags, markup, css, snippets: snippetsFor(title, markup, css), ...opts };
+  // Generate each language representation only when a user opens or copies the source.
+  // Avoid shipping five repeated CSS payloads per item during initial catalog browsing.
+  let cached: Record<CodeLanguage, string> | undefined;
+  return {
+    id, title, category, kind, description, tags, markup, css,
+    get snippets() {
+      if (!cached) cached = snippetsFor(title, markup, css);
+      return cached;
+    },
+    ...opts
+  };
 }
 
 export const catalog: CatalogItem[] = [
