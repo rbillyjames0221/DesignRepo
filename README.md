@@ -81,7 +81,7 @@ After deploying the Next.js website, you can also install from its hosted regist
 npx shadcn@latest add https://YOUR_DEPLOYED_HOST/r/design-button.json
 ```
 
-The button uses the standard shadcn `@/lib/utils` helper provided by `shadcn init`. Four items are currently installable; the other 27 authored gallery examples are portable source snippets, **not all installable registry packages**.
+The button uses the standard shadcn `@/lib/utils` helper provided by `shadcn init`. Four items are currently installable; the gallery's 27 authored examples are portable source snippets, **not all installable registry packages**.
 
 **Hosting note:** GitHub registry installation works directly from this public source repository, but **viewing the interactive website in a browser requires a Next.js deployment**. Static GitHub Pages hosting alone cannot run the server route, `GET /api/catalog`.
 ### Design principles applied
