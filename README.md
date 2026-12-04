@@ -12,7 +12,7 @@ Browse live components, copy implementation examples, study visual craft, and fi
 
 - Responsive Next.js / React / TypeScript website, from desktop sidebars to mobile navigation.
 - Shadcn-style base components (CVA button, card, input, badge), Radix-backed composition, Tailwind v4 semantic theme mappings, Lucide icons.
-- **238 authored live-rendered UI designs**, including **72 full-page templates**, **33 button designs**, **30 cards**, **21 inputs**, **19 badges**, and dozens of navigation, feedback and workflow patterns. Collections are paginated and searchable with category/industry filters.
+- **238 authored live-rendered UI designs**, including **72 full-page templates**, **33 button designs**, **30 cards**, **21 inputs**, **16 badges**, and dozens of navigation, feedback and workflow patterns. Collections are paginated and searchable with category/industry filters.
 - **Real full-page preview studio** at `/preview/:id`: isolated rendering for mobile (390px), tablet (768px) and desktop (1200px), demo interactions, canvas theme, and a code panel.
 - **One-click Preview and Copy Source actions** on gallery cards, per-recipe design rationale, accessibility guidance, use cases and anti-patterns.
 - Actual **copy-to-clipboard** examples for **React TSX, React JSX, HTML + CSS, Vue, and Svelte** on every component detail page.
