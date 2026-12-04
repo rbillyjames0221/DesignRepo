@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import ts from "typescript";
 
 test("homepage and navigation render", async ({ page }) => {
   await page.goto("/");
@@ -96,4 +97,24 @@ test("standalone template viewer is accessible on narrow mobile screens", async 
   expect(overflow).toBeLessThanOrEqual(1);
   await page.frameLocator("iframe.live-frame").getByRole("button", { name: /Try Askwise/ }).click();
   await expect(page.frameLocator("iframe.live-frame").locator("#demo-status")).toContainText("Interactive demo");
+});
+
+
+test("source API returns valid copyable React TSX and guidance for several recipes", async ({ request }) => {
+  const ids = ["button-primary","button-electric","card-product","input-otp","pattern-data-table","tpl-hero-ai","tpl-analytics-dashboard","tpl-checkout","tpl-devops-dashboard"];
+  for (const id of ids) {
+    const response = await request.get("/api/recipes/" + id + "?language=React%20TSX");
+    expect(response.ok(), id).toBeTruthy();
+    const example = await response.json();
+    expect(example.preview).toBe("/preview/" + id);
+    expect(example.code).toContain("export default function");
+    const output = ts.transpileModule(example.code, {
+      fileName: id + ".tsx",
+      reportDiagnostics: true,
+      compilerOptions: { jsx: ts.JsxEmit.Preserve, target: ts.ScriptTarget.ES2022 }
+    });
+    const syntaxErrors = (output.diagnostics || []).filter((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error);
+    expect(syntaxErrors.map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, " ")), id).toEqual([]);
+    expect(output.outputText.length).toBeGreaterThan(20);
+  }
 });
