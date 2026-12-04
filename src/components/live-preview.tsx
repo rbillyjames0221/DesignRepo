@@ -33,6 +33,14 @@ const demoScript = [
   "if (btn.hasAttribute('aria-pressed')) { btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true')); message('Selection updated in this preview.'); return; }",
   "message('Interactive demo — connect your own action.');",
   "});",
+  "var stage = document.getElementById('preview-root');",
+  "if (stage && stage.classList.contains('template-stage')) {",
+  "  var sendHeight = function () { parent.postMessage({ type: 'designrepo:preview-height', height: Math.ceil(stage.getBoundingClientRect().height) + 26 }, '*'); };",
+  "  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendHeight).observe(stage);",
+  "  window.addEventListener('load', sendHeight);",
+  "  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sendHeight);",
+  "  sendHeight();",
+  "}",
   "})();"
 ].join("\n");
 
@@ -65,6 +73,22 @@ export function LivePreview({ item }: { item: CatalogItem }) {
   const [tab, setTab] = React.useState<"preview" | "code">("preview");
   const [language, setLanguage] = React.useState<CodeLanguage>("React TSX");
   const [refresh, setRefresh] = React.useState(0);
+  const [frameHeight, setFrameHeight] = React.useState(630);
+  const frameRef = React.useRef<HTMLIFrameElement>(null);
+  React.useEffect(() => {
+    if (window.innerWidth <= 700) setDevice("mobile");
+    else if (window.innerWidth <= 1024) setDevice("tablet");
+  }, []);
+  React.useEffect(() => {
+    const receive = (event: MessageEvent) => {
+      if (event.source !== frameRef.current?.contentWindow) return;
+      if (!event.data || event.data.type !== "designrepo:preview-height") return;
+      const height = Number(event.data.height);
+      if (Number.isFinite(height)) setFrameHeight(Math.min(2600, Math.max(630, height)));
+    };
+    window.addEventListener("message", receive);
+    return () => window.removeEventListener("message", receive);
+  }, []);
   const [toast, setToast] = React.useState("");
   const iframeDoc = React.useMemo(() => docFor(item, theme), [item, theme]);
   const copy = async (source: string, message: string) => {
@@ -112,6 +136,8 @@ export function LivePreview({ item }: { item: CatalogItem }) {
           <div className="live-screen" style={{ width: "min(100%, " + devices[device] + "px)" }}>
             <div className="live-screen-chrome"><span><i/><i/><i/></span><strong>{devices[device]}px · {device}</strong><span>◈</span></div>
             <iframe
+              ref={frameRef}
+              style={{ height: item.kind === "Template" ? frameHeight : 630 }}
               key={item.id + "-" + refresh}
               srcDoc={iframeDoc}
               title={"Live " + item.title + " preview"}
