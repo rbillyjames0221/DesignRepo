@@ -196,7 +196,11 @@ export function Studio() {
       if (category !== "All" && !(pathname === "/templates" ? item.segment === category : item.category === category)) return false;
       return !term || [item.title, item.description, item.category, ...item.tags].join(" ").toLowerCase().includes(term);
     });
-    return sort === "az" ? [...filtered].sort((a, b) => a.title.localeCompare(b.title)) : filtered;
+    if (sort === "az") return [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+    if (pathname === "/saved") return filtered;
+    // Show fresh full-page templates and new patterns first, rather than hiding
+    // the expanded library behind its original 27 starter examples.
+    return [...filtered].sort((a, b) => Number(Boolean(b.updated)) - Number(Boolean(a.updated)));
   }, [search, category, sort, pathname, favorites]);
   const filteredCommand = catalog.filter((item) => [item.title, item.category, ...item.tags].join(" ").toLowerCase().includes(commandQuery.toLowerCase())).slice(0, 7);
   const activeNav = pathname.startsWith("/components/") ? "/components" : pathname;
