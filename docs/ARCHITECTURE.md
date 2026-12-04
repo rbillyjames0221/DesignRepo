@@ -58,7 +58,7 @@ If editing the Node sample, save it as `server.mjs` (or set `"type": "module"` i
 
 ## Deployment
 
-Deploy to a platform that can run a **Next.js Node server** for `GET /api/catalog`, such as Vercel or a Docker/Node host. Static GitHub Pages hosting alone cannot run the server route without a separate static export strategy. Neither repository creation nor pushing code automatically makes a live site available.
+Deploy to a platform that can run a **Next.js Node server** for `GET /api/catalog`, such as Vercel or a Docker/Node host. Separately, the root `registry.json` supports native GitHub shadcn CLI installation, e.g. `npx shadcn@latest add rbillyjames0221/DesignRepo/design-button`, without a web deployment. Static GitHub Pages hosting alone cannot run the server route without a separate static export strategy. Neither repository creation nor pushing code automatically makes a live site available.
 
 ## Suggested future services
 

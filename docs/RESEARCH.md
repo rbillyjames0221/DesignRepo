@@ -54,3 +54,7 @@ It would create conflicts across providers, token scales, styling engines, depen
 - Establish browser accessibility tests, visual snapshots and server code checks.
 - Expand from source snippets to installable, versioned registry packages where appropriate.
 - Support contributions with metadata validation, accessibility review and design-token checks.
+
+## Direct GitHub registry distribution (2026)
+
+The [official shadcn GitHub registry guide](https://ui.shadcn.com/docs/registry/github) documents how a public GitHub repository with a root `registry.json` can distribute source items with `npx shadcn@latest add owner/repo/item`, without a hosted site. DesignRepo provides this format alongside optional hosted `public/r/*.json` item payloads. Website hosting and source component distribution are separate concerns.

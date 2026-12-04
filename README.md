@@ -56,17 +56,34 @@ The repository has a GitHub Actions workflow to run typecheck, build and Playwri
 | `/resources` | Curated links to external component libraries |
 | `/api/catalog` | Public JSON catalog metadata |
 
-### Using the shadcn-compatible registry
+### Install from the GitHub shadcn registry
 
-The app includes a `components.json` configuration and a root `registry.json`. After deploying this Next.js site with a publicly accessible hostname, initialize shadcn in a **separate** project, then install an item from your deployed URL:
+The root [registry.json](registry.json) is a **native shadcn GitHub registry**. The four original source components can be installed into a separate compatible shadcn project **without deploying DesignRepo first**:
 
 ```bash
 npx shadcn@latest init
+npx shadcn@latest add rbillyjames0221/DesignRepo/design-button
+npx shadcn@latest add rbillyjames0221/DesignRepo/design-card
+npx shadcn@latest add rbillyjames0221/DesignRepo/design-input
+npx shadcn@latest add rbillyjames0221/DesignRepo/design-badge
+```
+
+Validate or inspect the GitHub registry using the official CLI:
+
+```bash
+npx shadcn@latest registry validate rbillyjames0221/DesignRepo
+npx shadcn@latest list rbillyjames0221/DesignRepo
+```
+
+After deploying the Next.js website, you can also install from its hosted registry JSON files:
+
+```bash
 npx shadcn@latest add https://YOUR_DEPLOYED_HOST/r/design-button.json
 ```
 
-Replace the placeholder host with your real deployed site; a public GitHub repository is not by itself a running Next.js deployment. The button uses the conventional shadcn `@/lib/utils` import, supplied by `shadcn init`. Four items are currently exported as registry JSON. The additional curated gallery examples are portable snippets, not all installable registry items yet.
+The button uses the standard shadcn `@/lib/utils` helper provided by `shadcn init`. Four items are currently installable; the other 27 authored gallery examples are portable source snippets, **not all installable registry packages**.
 
+**Hosting note:** GitHub registry installation works directly from this public source repository, but **viewing the interactive website in a browser requires a Next.js deployment**. Static GitHub Pages hosting alone cannot run the server route, `GET /api/catalog`.
 ### Design principles applied
 
 **Clarity over clutter · Consistent icon weight · Perceptual color tokens · Concentric radii · Alpha borders · Visual depth without overusing shadow · Visible focus · Responsive sizing · Motion restraint · Reduced-motion support.**
