@@ -41,7 +41,7 @@ Each `CatalogItem` in `src/lib/catalog.ts` defines:
 
 ## Design system
 
-- Semantic CSS variables power light and dark modes.
+- Semantic CSS variables power light and dark modes; Tailwind v4 `@theme inline` exposes shadcn-compatible background, primary, secondary, card, muted, accent, border, ring and radius utilities. Brand text and action background are separate so dark mode buttons keep adequate white-text contrast.
 - Tailwind v4 is available for shadcn-style base primitives.
 - Small React primitives in `src/components/ui` use shadcn conventions.
 - Custom gallery surfaces are CSS-first for clarity and portability.

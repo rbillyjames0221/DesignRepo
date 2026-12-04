@@ -7,7 +7,7 @@
 ## What's implemented
 
 - Responsive Next.js / React / TypeScript website, from desktop sidebars to mobile navigation.
-- Shadcn-style base components (CVA button, card, input, badge), Radix-backed composition, Tailwind v4, Lucide icons.
+- Shadcn-style base components (CVA button, card, input, badge), Radix-backed composition, Tailwind v4 semantic theme mappings, Lucide icons.
 - **27 authored, live-rendered UI recipes:** 9 buttons, status/count badges, inputs, controls, cards, feedback, navigation, patterns and three templates.
 - Actual **copy-to-clipboard** examples for **React TSX, React JSX, HTML + CSS, Vue, and Svelte** on every component detail page.
 - Example backend endpoints for **Node.js (Express), Rust (Axum), Python (FastAPI), Go, and Next.js**. Server examples are separate demonstrations, not the implementation language for frontend buttons.

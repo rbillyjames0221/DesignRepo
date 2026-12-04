@@ -1,5 +1,34 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--brand-action);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--danger);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--focus-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+
 :root {
   color-scheme: light;
   --background: #fbfaf9;
@@ -14,6 +43,9 @@
   --muted: #f3f1f9;
   --brand: #655bfa;
   --brand-hover: #5248ea;
+  --brand-action: #655bfa;
+  --brand-action-hover: #5248ea;
+  --radius: .75rem;
   --danger: #d93854;
   --focus-ring: #c2bcff;
   --sidebar-background: #fdfcfc;
@@ -33,8 +65,10 @@ html[data-theme="dark"] {
   --border: #323341;
   --hover: #323248;
   --muted: #272838;
-  --brand: #867bff;
-  --brand-hover: #a79dff;
+  --brand: #b0a6ff;
+  --brand-hover: #c3baff;
+  --brand-action: #5c50cc;
+  --brand-action-hover: #4c41b4;
   --danger: #db536a;
   --focus-ring: #625ac9;
   --sidebar-background: #191a24;
