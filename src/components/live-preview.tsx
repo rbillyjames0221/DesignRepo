@@ -98,9 +98,9 @@ export function LivePreview({ item }: { item: CatalogItem }) {
         <div className="live-toolbar-right">
           {tab === "preview" && <>
             <div className="live-device-toggle" role="group" aria-label="Preview device">
-              <button type="button" onClick={() => setDevice("mobile")} className={device === "mobile" ? "active" : ""} aria-pressed={device === "mobile"} title="Mobile 390px"><Smartphone size={17}/><span>390</span></button>
-              <button type="button" onClick={() => setDevice("tablet")} className={device === "tablet" ? "active" : ""} aria-pressed={device === "tablet"} title="Tablet 768px"><Laptop size={17}/><span>768</span></button>
-              <button type="button" onClick={() => setDevice("desktop")} className={device === "desktop" ? "active" : ""} aria-pressed={device === "desktop"} title="Desktop 1200px"><Monitor size={17}/><span>1200</span></button>
+              <button type="button" onClick={() => setDevice("mobile")} className={device === "mobile" ? "active" : ""} aria-pressed={device === "mobile"} title="Mobile 390px" aria-label="Mobile 390px"><Smartphone size={17}/><span>390</span></button>
+              <button type="button" onClick={() => setDevice("tablet")} className={device === "tablet" ? "active" : ""} aria-pressed={device === "tablet"} title="Tablet 768px" aria-label="Tablet 768px"><Laptop size={17}/><span>768</span></button>
+              <button type="button" onClick={() => setDevice("desktop")} className={device === "desktop" ? "active" : ""} aria-pressed={device === "desktop"} title="Desktop 1200px" aria-label="Desktop 1200px"><Monitor size={17}/><span>1200</span></button>
             </div>
             <button type="button" className="live-icon" title="Change canvas theme" aria-label="Toggle preview canvas theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</button>
             <button type="button" className="live-icon" title="Reset demo" aria-label="Reset interactive demo" onClick={() => setRefresh((value) => value + 1)}><RotateCcw size={17}/></button>
