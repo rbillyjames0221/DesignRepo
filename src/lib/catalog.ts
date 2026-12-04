@@ -1,3 +1,10 @@
+import { buttonAndBadgeRecipes } from "./packs/buttons-badges";
+import { cardRecipes } from "./packs/cards";
+import { inputAndFeedbackRecipes } from "./packs/inputs-feedback";
+import { navigationAndPatternRecipes } from "./packs/navigation-patterns";
+import { marketingCommerceAuthTemplates } from "./packs/templates-marketing";
+import { applicationTemplates } from "./packs/templates-apps";
+import type { UXGuidance } from "./expansion-types";
 export type CodeLanguage = "React TSX" | "React JSX" | "HTML + CSS" | "Vue" | "Svelte";
 export type ItemKind = "Component" | "Pattern" | "Template";
 
@@ -13,6 +20,8 @@ export interface CatalogItem {
   markup: string;
   css: string;
   snippets: Record<CodeLanguage, string>;
+  segment?: string;
+  ux?: UXGuidance;
 }
 export interface Resource {
   name: string;
@@ -24,10 +33,33 @@ export interface Resource {
 const lines = (...items: string[]) => items.join("\n");
 
 function snippetsFor(title: string, markup: string, css: string): Record<CodeLanguage, string> {
-  const fn = title.replace(/[^a-zA-Z0-9]+/g, " ").trim().split(" ").map((word) => word[0].toUpperCase() + word.slice(1)).join("");
-  const jsx = markup.replace(/\bclass=/g, "className=").replace(/\bfor=/g, "htmlFor=");
+  const name = title.replace(/[^a-zA-Z0-9]+/g, " ").trim().split(" ").map((word) => word[0].toUpperCase() + word.slice(1)).join("");
+  // Convert common portable HTML attributes to valid React JSX, including inline styles.
+  const htmlToJSX = (html: string): string => html
+    .replace(/\bclass=/g, "className=")
+    .replace(/\bfor=/g, "htmlFor=")
+    .replace(/\bautocomplete=/gi, "autoComplete=")
+    .replace(/\bmaxlength=/gi, "maxLength=")
+    .replace(/\binputmode=/gi, "inputMode=")
+    .replace(/\btabindex=/gi, "tabIndex=")
+    .replace(/\breadonly(?=[\s/>])/gi, "readOnly")
+    .replace(/\bchecked(?=[\s/>])/gi, "defaultChecked")
+    .replace(/\bautofocus(?=[\s/>])/gi, "autoFocus")
+    .replace(/\bstyle="([^"]*)"/g, (_all, inline: string) => {
+      const fields = inline.split(";").map((part) => part.trim()).filter(Boolean).map((part) => {
+        const colon = part.indexOf(":");
+        if (colon === -1) return "";
+        const property = part.slice(0, colon).trim().replace(/-([a-z])/g, (_m, character: string) => character.toUpperCase());
+        return JSON.stringify(property) + ":" + JSON.stringify(part.slice(colon + 1).trim());
+      }).filter(Boolean);
+      return "style={{" + fields.join(",") + "}}";
+    })
+    // JSX requires self-closing void elements.
+    .replace(/<(input|hr|br|img)(\s[^>]*?)?(?<!\/)>/gi, (_all, tag: string, attrs: string = "") => "<" + tag + attrs + " />");
+  const jsx = htmlToJSX(markup);
   const react = lines(
-    "export default function " + fn + "() {",
+    "// Presentation example: connect real handlers, state, validation and data yourself.",
+    "export default function " + name + "() {",
     "  return (",
     "    <>",
     "      <style>{" + JSON.stringify(css) + "}</style>",
@@ -135,7 +167,18 @@ export const catalog: CatalogItem[] = [
     ".dr-dashboard{width:310px;max-width:100%;border:1px solid #e5e2ef;border-radius:15px;padding:16px;background:white;color:#25223b;font:13px system-ui}.dr-dashboard header{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}.dr-dashboard header span{color:#938ca4;font-size:11px}.dr-dashboard-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dr-dashboard article{display:grid;gap:8px;border:1px solid #edeaf4;border-radius:10px;padding:13px 10px}.dr-dashboard small{font-size:10px;color:#7c768c}.dr-dashboard strong{font-size:23px;letter-spacing:-.6px}.dr-dashboard article span{color:#19865a;font-size:11px;font-weight:700}")
 ];
 
-export const categories = ["All", "Buttons", "Badges", "Inputs", "Controls", "Cards", "Feedback", "Navigation", "Patterns", "Templates"];
+// The authored packs render as real HTML/CSS, and the exact same markup powers copyable snippets.
+const recipes = [...buttonAndBadgeRecipes, ...cardRecipes, ...inputAndFeedbackRecipes, ...navigationAndPatternRecipes, ...marketingCommerceAuthTemplates, ...applicationTemplates];
+const usedIds = new Set(catalog.map((entry) => entry.id));
+for (const recipe of recipes) {
+  if (usedIds.has(recipe.id)) throw new Error("Duplicate design recipe: " + recipe.id);
+  usedIds.add(recipe.id);
+  catalog.push({ ...item(recipe.id, recipe.title, recipe.category, recipe.kind, recipe.description, recipe.tags, recipe.markup, recipe.css), segment: recipe.segment, ux: recipe.ux, updated: true });
+}
+
+export const categories = ["All", "Buttons", "Cards", "Inputs", "Controls", "Badges", "Feedback", "Navigation", "Patterns", "Templates"];
+export const templateSegments = ["All", ...new Set(catalog.filter((entry) => entry.kind === "Template").map((entry) => entry.segment).filter((segment): segment is string => !!segment))];
+
 
 export const hacks = [
   { name: "Concentric radius", desc: "When nesting rounded surfaces, reduce the inner corner radius by roughly the inset distance.", tip: "A 24px outer radius with 8px padding often pairs with a 16px inner radius." },
