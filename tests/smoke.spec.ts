@@ -15,7 +15,7 @@ test("component gallery filters and detail code work", async ({ page, context })
   await page.getByRole("button", { name: "Buttons", exact: true }).click();
   await expect(page.locator(".component-card")).toHaveCount(24);
   await expect(page.getByRole("button", { name: /Load 24 more/ })).toBeVisible();
-  await page.getByRole("link", { name: "Primary button" }).first().click();
+  await page.locator(".component-title-row").getByRole("link", { name: "Primary button", exact: true }).first().click();
   await expect(page).toHaveURL(/\/components\/button-primary$/);
   await expect(page.getByRole("heading", { name: "Primary button" })).toBeVisible();
   await page.getByRole("button", { name: "Copy React TSX source code" }).click();
