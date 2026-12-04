@@ -9,12 +9,12 @@ import {
   CircleHelp, Code2, Command, Copy, ExternalLink, Github, Grid2X2, Heart,
   House, Layers3, LayoutTemplate, List, Menu, Monitor, Moon, MousePointer2,
   Palette, Play, Search, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles,
-  Sun, Terminal, WandSparkles, X, Zap
+  Sun, Terminal, WandSparkles, X, Zap, Maximize2
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { catalog, categories, hacks, integrations, principles, resources, type CatalogItem, type CodeLanguage, type Integration, type ItemKind } from "@/lib/catalog";
+import { catalog, categories, hacks, integrations, principles, resources, type CatalogItem, type CodeLanguage, type Integration, type ItemKind, templateSegments } from "@/lib/catalog";
 
 type NavItem = { href: string; text: string; icon: React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }> };
 const navigation: { group: string; links: NavItem[] }[] = [
@@ -109,15 +109,15 @@ function CodePanel({ item, notify }: { item: CatalogItem; notify: (message: stri
 
 function ComponentCard({ item, saved, onSave, notify, index = 0 }: { item: CatalogItem; saved: boolean; onSave: (id: string) => void; notify: (message: string) => void; index?: number }) {
   return (
-    <article className="component-card" style={{ animationDelay: String(Math.min(index, 8) * 42) + "ms" }}>
+    <article className="component-card" data-kind={item.kind} style={{ animationDelay: String(Math.min(index, 8) * 42) + "ms" }}>
       <div className="component-preview-wrap">
-        <div className="card-topline"><span className="card-kind">{item.category}</span><button type="button" className={"favorite-button" + (saved ? " is-saved" : "")} onClick={() => onSave(item.id)} aria-label={(saved ? "Remove " : "Save ") + item.title} aria-pressed={saved}><Heart size={17} fill={saved ? "currentColor" : "none"} /></button></div>
+        <div className="card-topline"><span className="card-kind">{item.segment || item.category}</span><Link href={"/preview/" + item.id} className="card-preview-link" aria-label={"Open full preview of " + item.title}><Maximize2 size={14}/> Live preview</Link><button type="button" className={"favorite-button" + (saved ? " is-saved" : "")} onClick={() => onSave(item.id)} aria-label={(saved ? "Remove " : "Save ") + item.title} aria-pressed={saved}><Heart size={17} fill={saved ? "currentColor" : "none"} /></button></div>
         <Preview item={item} notify={notify} />
       </div>
       <div className="component-copy">
         <div className="component-title-row"><h3><Link href={hrefFor(item)}>{item.title}</Link></h3>{item.updated && <span className="new-dot" title="Recently added" aria-label="New" />}</div>
         <p>{item.description}</p>
-        <div className="component-foot"><span>{item.kind} <span aria-hidden="true">·</span> 5 languages</span><Link href={hrefFor(item)} aria-label={"View " + item.title + " source"} className="card-arrow"><ArrowUpRight size={18} /></Link></div>
+        <div className="component-foot"><span>{item.kind} <span aria-hidden="true">·</span> 5 languages</span><Link href={hrefFor(item)} aria-label={"View " + item.title + " source"} className="card-arrow"><ArrowUpRight size={18} /></Link></div><div className="component-actions"><Link href={"/preview/" + item.id}><Play size={14}/> Open preview</Link><button type="button" onClick={async () => { try { await navigator.clipboard.writeText(item.snippets["React TSX"]); notify("React source copied: " + item.title); } catch { notify("Clipboard permission not available"); } }}><Copy size={14}/> Copy source</button></div>
       </div>
     </article>
   );
@@ -139,6 +139,7 @@ export function Studio() {
   const [category, setCategory] = React.useState("All");
   const [sort, setSort] = React.useState<"curated" | "az">("curated");
   const [view, setView] = React.useState<"grid" | "list">("grid");
+  const [pageLimit, setPageLimit] = React.useState(24);
   const [commandOpen, setCommandOpen] = React.useState(false);
   const [commandQuery, setCommandQuery] = React.useState("");
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -170,6 +171,7 @@ export function Studio() {
   }, []);
 
   React.useEffect(() => { setMobileOpen(false); setSearch(""); setCategory("All"); }, [pathname]);
+  React.useEffect(() => { setPageLimit(24); }, [pathname, search, category, sort]);
   React.useEffect(() => () => { if (noticeTimer.current) clearTimeout(noticeTimer.current); }, []);
 
   const toggleTheme = () => {
@@ -191,7 +193,7 @@ export function Studio() {
     const filtered = catalog.filter((item) => {
       if (kind && item.kind !== kind) return false;
       if (pathname === "/saved" && !favorites.includes(item.id)) return false;
-      if (category !== "All" && item.category !== category) return false;
+      if (category !== "All" && !(pathname === "/templates" ? item.segment === category : item.category === category)) return false;
       return !term || [item.title, item.description, item.category, ...item.tags].join(" ").toLowerCase().includes(term);
     });
     return sort === "az" ? [...filtered].sort((a, b) => a.title.localeCompare(b.title)) : filtered;
@@ -222,9 +224,9 @@ export function Studio() {
 
   const renderGallery = (heading = true) => {
     const showAll = pathname === "/components" || pathname === "/saved";
-    const sections = showAll ? categories : pathname === "/templates" ? ["All", "Templates"] : ["All", "Patterns"];
+    const sections = showAll ? categories : pathname === "/templates" ? templateSegments : ["All", "Patterns"];
     return <section className="catalog-area" aria-labelledby="catalog-heading">
-      {heading && <PageHeading eyebrow="THE COLLECTION" title={pathname === "/saved" ? "Your saved collection." : pathname === "/templates" ? "Templates that ship." : pathname === "/patterns" ? "Patterns that make sense." : "Every component, considered."} description={pathname === "/saved" ? "Your favorites stay right here on this device." : "Explore production-minded UI with real previews and copy-ready code in five frontend languages."} />}
+      {heading && <PageHeading eyebrow="THE COLLECTION" title={pathname === "/saved" ? "Your saved collection." : pathname === "/templates" ? "A whole library of templates." : pathname === "/patterns" ? "Patterns that make sense." : "Every component, considered."} description={pathname === "/saved" ? "Your favorites stay right here on this device." : "Explore production-minded UI with real previews and copy-ready code in five frontend languages."} />}
       <div className="filter-toolbar">
         <div className="filter-search"><Search size={17} /><Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find components, styles, patterns..." aria-label="Filter components" /></div>
         <div className="toolbar-actions">
@@ -236,7 +238,7 @@ export function Studio() {
         {sections.map((name) => <button key={name} type="button" aria-pressed={category === name} className={"category-pill" + (category === name ? " active" : "")} onClick={() => setCategory(name)}>{name}</button>)}
       </div></div>
       <div className="results-row"><h2 id="catalog-heading">{pathname === "/saved" ? "Bookmarked" : "Browse library"} <span>{visible.length}</span></h2><span>Designed for real-world interfaces</span></div>
-      {visible.length ? <div className={"components-grid" + (view === "list" ? " list-view" : "")}>{visible.map((item, index) => <ComponentCard key={item.id} item={item} index={index} notify={notify} saved={favorites.includes(item.id)} onSave={toggleFavorite} />)}</div> : <EmptyState text={pathname === "/saved" && favorites.length === 0 ? "Save components with the heart icon to collect them here." : "Try a different search term or category."} reset={() => { setSearch(""); setCategory("All"); }}/>}
+      {visible.length ? <><div className={"components-grid" + (view === "list" ? " list-view" : "")}>{visible.slice(0,pageLimit).map((item, index) => <ComponentCard key={item.id} item={item} index={index} notify={notify} saved={favorites.includes(item.id)} onSave={toggleFavorite} />)}</div>{visible.length > pageLimit && <div className="load-more"><p>Showing {Math.min(pageLimit,visible.length)} of {visible.length} designs</p><Button variant="outline" onClick={() => setPageLimit((current) => current + 24)}>Load 24 more <ArrowRight size={16}/></Button></div>}</> : <EmptyState text={pathname === "/saved" && favorites.length === 0 ? "Save components with the heart icon to collect them here." : "Try a different search term or category."} reset={() => { setSearch(""); setCategory("All"); }}/>}
     </section>;
   };
 
@@ -248,7 +250,7 @@ export function Studio() {
           <h1>Good design is<br/><span>in the details.</span></h1>
           <p>A thoughtfully curated field guide to the components, patterns, principles and code behind interfaces that feel just right.</p>
           <div className="hero-buttons"><Button asChild size="lg"><Link href="/components">Explore components <ArrowRight size={17}/></Link></Button><Button asChild size="lg" variant="outline"><Link href="/principles"><BookOpen size={17}/> Learn design principles</Link></Button></div>
-          <div className="hero-trust"><div className="trust-avatars"><span>✳</span><span>◈</span><span>✦</span></div><div><strong>Made for builders.</strong><small>Designers, developers & curious minds</small></div></div>
+          <div className="hero-library-shortcut"><Link href="/templates">Explore {catalog.filter((item) => item.kind === "Template").length} full-page templates <ArrowUpRight size={15}/></Link></div><div className="hero-trust"><div className="trust-avatars"><span>✳</span><span>◈</span><span>✦</span></div><div><strong>Made for builders.</strong><small>Designers, developers & curious minds</small></div></div>
         </div>
         <div className="hero-art" aria-label="A preview of DesignRepo components">
           <div className="hero-art-grid"/>
@@ -276,8 +278,8 @@ export function Studio() {
         </div>
       </section>
       <section className="section-block featured-block">
-        <div className="section-title"><div><div className="eyebrow"><span className="eyebrow-mark"/> HAND-PICKED</div><h2>Little things, <span>big impact.</span></h2><p>A taste of the library. Every card is an interactive preview.</p></div><Link className="text-link" href="/components">Browse the library <ArrowUpRight size={17}/></Link></div>
-        <div className="components-grid">{[catalog[0], catalog[1], catalog[15], catalog[17], catalog[22], catalog[24]].map((item, index) => <ComponentCard key={item.id} index={index} item={item} notify={notify} saved={favorites.includes(item.id)} onSave={toggleFavorite}/>)}</div>
+        <div className="section-title"><div><div className="eyebrow"><span className="eyebrow-mark"/> HAND-PICKED</div><h2>Little things, <span>big impact.</span></h2><p>A taste of the library. Open any design for a real mobile, tablet or desktop preview, and copy its code.</p></div><Link className="text-link" href="/components">Browse the library <ArrowUpRight size={17}/></Link></div>
+        <div className="components-grid">{[catalog[0], catalog[1], ...catalog.filter((entry) => entry.kind === "Template").slice(-4)].map((item, index) => <ComponentCard key={item.id} index={index} item={item} notify={notify} saved={favorites.includes(item.id)} onSave={toggleFavorite}/>)}</div>
       </section>
       <section className="bottom-cta"><div><div className="eyebrow">A BETTER WAY TO BUILD</div><h2>Less guesswork.<br/>More great interfaces.</h2><p>From inspiration to implementation, keep your best ideas in one place.</p></div><Button asChild size="lg"><Link href="/resources">Explore design resources <ArrowUpRight size={18}/></Link></Button></section>
     </>
@@ -290,8 +292,9 @@ export function Studio() {
     return <div className="detail-page">
       <nav aria-label="Breadcrumb" className="breadcrumbs"><Link href="/">Home</Link><ChevronRight size={14}/><Link href="/components">Components</Link><ChevronRight size={14}/><span>{item.title}</span></nav>
       <div className="detail-title"><div><div className="eyebrow"><span className="eyebrow-mark"/>{item.category.toUpperCase()} / {item.kind.toUpperCase()}</div><h1>{item.title}</h1><p>{item.description}</p></div><button type="button" className={"save-detail" + (favorites.includes(item.id) ? " is-saved" : "")} onClick={() => toggleFavorite(item.id)} aria-pressed={favorites.includes(item.id)}><Heart size={17} fill={favorites.includes(item.id) ? "currentColor" : "none"}/>{favorites.includes(item.id) ? "Saved" : "Save component"}</button></div>
-      <div className="detail-content"><div className="detail-primary"><div className="detail-preview-head"><span><Play size={15}/> Live preview</span><div className="device-marks"><Monitor size={16}/><Smartphone size={15}/></div></div><div className="detail-preview"><Preview item={item} notify={notify}/></div><div className="detail-preview-foot"><span><span className="status-dot"/> Interactive demo</span><span>Light canvas · Accessible controls</span></div></div><aside className="detail-info"><div className="detail-info-card"><div className="detail-info-eyebrow">COMPONENT DETAILS</div><h3>Thoughtful by default.</h3><p>{item.description} Adjust its semantics, tokens and behavior to match your own application.</p><div className="detail-label">TAGS</div><div className="tag-list">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><hr/><div className="detail-check"><ShieldCheck size={17}/><span>Keyboard & focus guidance</span></div><div className="detail-check"><Code2 size={17}/><span>Portable implementation code</span></div><div className="detail-check"><Accessibility size={17}/><span>Designed with accessibility in mind</span></div></div></aside></div>
+      <div className="detail-content"><div className="detail-primary"><div className="detail-preview-head"><span><Play size={15}/> Live preview</span><Link href={"/preview/" + item.id} className="detail-preview-link"><Maximize2 size={14}/> Open full-screen preview <ArrowUpRight size={14}/></Link></div><div className="detail-preview"><Preview item={item} notify={notify}/></div><div className="detail-preview-foot"><span><span className="status-dot"/> Interactive demo</span><span>Light canvas · Accessible controls</span></div></div><aside className="detail-info"><div className="detail-info-card"><div className="detail-info-eyebrow">COMPONENT DETAILS</div><h3>Thoughtful by default.</h3><p>{item.description} Adjust its semantics, tokens and behavior to match your own application.</p><div className="detail-label">TAGS</div><div className="tag-list">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><hr/><div className="detail-check"><ShieldCheck size={17}/><span>Keyboard & focus guidance</span></div><div className="detail-check"><Code2 size={17}/><span>Portable implementation code</span></div><div className="detail-check"><Accessibility size={17}/><span>Designed with accessibility in mind</span></div></div></aside></div>
       <section className="source-section"><div className="section-title compact"><div><div className="eyebrow"><span className="eyebrow-mark"/> TAKE IT WITH YOU</div><h2>Make it your own.</h2><p>Pick a frontend language and copy the source into your project.</p></div></div><CodePanel key={item.id} item={item} notify={notify}/></section>
+      <section className="ux-guidance"><div className="eyebrow"><span className="eyebrow-mark"/> DESIGN DECISIONS</div><h2>How to use this pattern well.</h2><div className="ux-guidance-grid"><article><span>01 / WHEN TO USE</span><h3>Pick the right moment</h3><p>{item.ux?.use || "Use this design when it supports an obvious task."}</p></article><article><span>02 / WHY IT WORKS</span><h3>Respect hierarchy</h3><p>{item.ux?.reason || "Keep related actions and information grouped together."}</p></article><article><span>03 / ACCESSIBILITY</span><h3>Include everyone</h3><p>{item.ux?.accessibility || "Use semantic structure, keyboard focus and clear labels."}</p></article><article><span>04 / WHAT TO AVOID</span><h3>Reduce friction</h3><p>{item.ux?.avoid || "Do not overload the interface with unnecessary visual effects."}</p></article></div></section>
       <div className="detail-note"><CircleHelp size={18}/><p><strong>Implementation note:</strong> These are portable, visually equivalent starter snippets. Hook buttons, forms, data and states into your app. For production dialogs, comboboxes and other complex interactions, use tested accessible primitives such as Base UI, Radix or React Aria.</p></div>
       {related.length > 0 && <section className="section-block related"><div className="section-title compact"><div><h2>Keep exploring.</h2></div><Link className="text-link" href="/components">View all <ArrowRight size={16}/></Link></div><div className="components-grid">{related.map((entry) => <ComponentCard key={entry.id} item={entry} notify={notify} saved={favorites.includes(entry.id)} onSave={toggleFavorite}/>)}</div></section>}
     </div>;
