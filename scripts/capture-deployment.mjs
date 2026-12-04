@@ -27,6 +27,8 @@ async function shot(path, filename, options = {}) {
           if (path === "/templates") {
             const count = await page.locator(".component-card").count();
             if (count < 15) throw new Error("Updated template catalog is not deployed yet");
+            const heading = (await page.locator(".component-card .component-title-row h3").first().textContent()) || "";
+            if (!heading.includes("Studio SaaS landing")) throw new Error("New-first curated template order is not deployed yet: " + heading);
           }
           if (path.startsWith("/preview/")) {
             await page.locator("iframe.live-frame").waitFor({ state: "visible", timeout: 15000 });
