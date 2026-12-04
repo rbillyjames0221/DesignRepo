@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "design-badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "Small semantic badge for metadata.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/badge.tsx",
+      "target": "components/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Badge({ className, ...props }: React.ComponentProps<\"span\">) {\n  return <span className={cn(\"inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--muted-foreground)]\", className)} {...props} />;\n}\n"
+    }
+  ]
+}

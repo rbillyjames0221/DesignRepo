@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "design-card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "Composable card, header, title and content.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/card.tsx",
+      "target": "components/ui/card.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Card({ className, ...props }: React.ComponentProps<\"section\">) {\n  return <section data-slot=\"card\" className={cn(\"rounded-2xl border border-[var(--border)] bg-[var(--surface)]\", className)} {...props} />;\n}\nexport function CardHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"flex flex-col gap-1.5 p-5\", className)} {...props} />;\n}\nexport function CardTitle({ className, ...props }: React.ComponentProps<\"h3\">) {\n  return <h3 className={cn(\"font-semibold tracking-tight\", className)} {...props} />;\n}\nexport function CardContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div className={cn(\"px-5 pb-5\", className)} {...props} />;\n}\n"
+    }
+  ]
+}

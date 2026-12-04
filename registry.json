@@ -1,0 +1,77 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "designrepo",
+  "homepage": "https://github.com/rbillyjames0221/DesignRepo",
+  "items": [
+    {
+      "name": "design-button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button component with primary, outline, secondary, ghost and danger variants.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "design-card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Composable card, header, title and content.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "design-input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Accessible text input with focus and disabled states.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "design-badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small semantic badge for metadata.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        }
+      ]
+    }
+  ]
+}
