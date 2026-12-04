@@ -216,7 +216,7 @@ export function Studio() {
           </div>
         ))}
       </nav>
-      <div className="sidebar-bottom"><div className="sidebar-promo"><div className="promo-icon"><Zap size={17}/></div><strong>Build with confidence.</strong><p>Design details, patterns and practical code all in one place.</p><Link href="/principles">Explore the guide <ArrowRight size={14}/></Link></div><a className="sidebar-github" href="https://github.com/rbillyjames0221/DesignRepo" target="_blank" rel="noopener noreferrer"><Github size={17} /> Open source on GitHub <ArrowUpRight size={14}/></a></div>
+      <div className="sidebar-bottom"><div className="sidebar-promo"><div className="promo-icon"><Zap size={17}/></div><strong>Build with confidence.</strong><p>Design details, patterns and practical code all in one place.</p><Link href="/principles">Explore the guide <ArrowRight size={14}/></Link></div><a className="sidebar-github" href="https://github.com/rbillyjames0221/DesignRepo" target="_blank" rel="noopener noreferrer"><Github size={17} /> View source on GitHub <ArrowUpRight size={14}/></a></div>
     </>
   );
 
@@ -244,7 +244,7 @@ export function Studio() {
     <>
       <section className="hero">
         <div className="hero-copy">
-          <div className="hero-label"><span className="hero-label-pulse"/> AN OPEN-SOURCE DESIGN LIBRARY <span className="label-mini">v0.1</span></div>
+          <div className="hero-label"><span className="hero-label-pulse"/> A PUBLIC DESIGN LIBRARY <span className="label-mini">v0.1</span></div>
           <h1>Good design is<br/><span>in the details.</span></h1>
           <p>A thoughtfully curated field guide to the components, patterns, principles and code behind interfaces that feel just right.</p>
           <div className="hero-buttons"><Button asChild size="lg"><Link href="/components">Explore components <ArrowRight size={17}/></Link></Button><Button asChild size="lg" variant="outline"><Link href="/principles"><BookOpen size={17}/> Learn design principles</Link></Button></div>

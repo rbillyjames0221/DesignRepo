@@ -1,4 +1,4 @@
-name: Build and typecheck
+name: Build, typecheck and browser smoke test
 
 on:
   push:
@@ -16,3 +16,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run typecheck
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: true

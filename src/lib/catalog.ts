@@ -210,7 +210,7 @@ export const integrations: Integration[] = [
   },
   {
     id: "rust", name: "Axum API", language: "Rust", description: "A type-safe Rust HTTP service that returns registry metadata.",
-    install: "cargo add axum tokio --features tokio/full && cargo add serde_json",
+    install: "cargo add axum && cargo add tokio --features full && cargo add serde_json",
     code: lines(
       'use axum::{routing::get, Json, Router};',
       'use serde_json::{json, Value};',
